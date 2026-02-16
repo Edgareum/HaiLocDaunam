@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hái Lộc Đầu Xuân - Bính Ngọ 2026</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            /* Nền đỏ họa tiết vàng sang trọng */
+            background-color: #8E0E00; 
+            background-image: linear-gradient(to right, #8E0E00, #1F1C18);
+            font-family: 'Roboto', sans-serif;
+            color: #FFD700; /* Màu vàng kim */
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive; /* Font thư pháp */
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.1); /* Kính mờ */
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .box {
+            height: 140px;
+            /* Tạo hình bao lì xì */
+            background: linear-gradient(180deg, #d32f2f 0%, #b71c1c 100%);
+            color: #FFD700;
+            font-size: 45px;
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 2px solid #ffc107;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            user-select: none;
+            position: relative;
+        }
+
+        /* Họa tiết đồng tiền trên bao lì xì */
+        .box::after {
+            content: "🧧";
+            font-size: 20px;
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            opacity: 0.5;
+        }
+
+        .box:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+            border-color: #fff;
+        }
+
+        .box.opened {
+            cursor: default;
+            transform: none;
+            background: #fff8e1; /* Màu kem sáng */
+            border: 4px solid #FFD700;
+            color: #d32f2f; /* Chữ đỏ */
+            font-size: 28px;
+            font-family: 'Roboto', sans-serif;
+            font-weight: bold;
+        }
+
+        .box.revealed {
+            cursor: default;
+            transform: none;
+            opacity: 0.5;
+            background: #424242; /* Màu tối */
+            color: #bdbdbd;
+            border: 1px dashed #757575;
+            font-size: 24px;
+        }
+
+        /* Màu sắc kết quả */
+        .box.win {
+            color: #d32f2f !important;
+            background: #FFD700 !important; /* Nền vàng */
+            border-color: #ff6f00;
+            box-shadow: 0 0 15px #FFD700;
+        }
+        
+        .box.lose {
+            color: #fff !important;
+            background: #212121 !important; /* Màu đen cháy */
+            border-color: #424242;
+        }
+
+        /* Thẻ thống kê */
+        .stat-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #FFD700;
+        }
+        .stat-label {
+            color: #FFD700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 5px #FFD700;
+        }
+
+        #message-area {
+            min-height: 60px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .btn-tet {
+            background: linear-gradient(45deg, #FFD700, #FFA000);
+            color: #8E0E00;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 4px 10px rgba(255, 160, 0, 0.4);
+            transition: all 0.3s;
+        }
+        .btn-tet:hover {
+            background: linear-gradient(45deg, #FFA000, #FFD700);
+            transform: scale(1.05);
+            color: #8E0E00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="game-container">
+        <h1 class="text-center mb-4 display-4">🌸 Xuân Bính Ngọ 2026 🌸<br><small style="font-size: 0.6em;">Mã Đáo Thành Công - Hái Lộc Đầu Năm</small></h1>
+
+        <div class="row mb-4">
+            <div class="col-6">
+                <div class="stat-card">
+                    <div class="stat-label">VÒNG HÁI LỘC</div>
+                    <div class="stat-value" id="round-label">1</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="stat-card">
+                    <div class="stat-label">TÚI TÀI LỘC</div>
+                    <div class="stat-value" id="money-label">0 đ</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="message-area" class="text-center text-warning mb-3">
+            Chọn một bao lì xì để khai xuân nào!
+        </div>
+
+        <div class="row g-3" id="box-container">
+            </div>
+
+        <div class="text-center mt-5">
+            <button class="btn btn-tet btn-lg px-5 rounded-pill" onclick="initGame()">🎆 Khai Xuân Lại (Reset) 🎆</button>
+        </div>
+        
+        <div class="mt-4 pt-3 text-center" style="border-top: 1px solid rgba(255,215,0,0.3);">
+            <small style="color: #FFD700;">
+                <strong>Luật Hái Lộc:</strong><br>
+                🐎 Tìm thấy <strong>Ngựa Vàng (x2)</strong>: "Mã Đáo Thành Công" - Tiền nhân đôi.<br>
+                💥 Gặp <strong>Pháo Nổ (x0)</strong>: Tiền bay theo xác pháo (Về 0).
+            </small>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cấu hình Game
+    const MAX_ROUNDS = 6;
+    const INITIAL_VALUES = [10000, 20000, 50000, 100000, 200000, 500000];
+    
+    const ROUND_CONFIG = [
+        null, 
+        null, 
+        { x2: 5, x0: 1 }, 
+        { x2: 4, x0: 2 }, 
+        { x2: 3, x0: 3 }, 
+        { x2: 2, x0: 4 }, 
+        { x2: 1, x0: 5 }  
+    ];
+
+    let currentRound = 1;
+    let currentMoney = 0;
+    let isGameOver = false;
+    let boxData = []; 
+
+    const elRound = document.getElementById('round-label');
+    const elMoney = document.getElementById('money-label');
+    const elContainer = document.getElementById('box-container');
+    const elMessage = document.getElementById('message-area');
+
+    const formatMoney = (amount) => {
+        return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
+    };
+
+    const shuffleArray = (array) => {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    };
+
+    function initGame() {
+        currentRound = 1;
+        currentMoney = 0;
+        isGameOver = false;
+        elMessage.innerHTML = "🧧 Mời gia chủ chọn bao lì xì may mắn (1-6)!";
+        elMessage.style.color = "#FFD700"; 
+        updateUI();
+        setupRound();
+    }
+
+    function updateUI() {
+        elRound.textContent = currentRound > MAX_ROUNDS ? "VIÊN MÃN" : currentRound;
+        elMoney.textContent = formatMoney(currentMoney);
+    }
+
+    function setupRound() {
+        elContainer.innerHTML = ''; 
+        boxData = [];
+
+        if (currentRound === 1) {
+            boxData = [...INITIAL_VALUES]; 
+            shuffleArray(boxData);
+        } else {
+            const config = ROUND_CONFIG[currentRound];
+            for (let i = 0; i < config.x2; i++) boxData.push('x2');
+            for (let i = 0; i < config.x0; i++) boxData.push('x0');
+            shuffleArray(boxData);
+        }
+
+        for (let i = 0; i < 6; i++) {
+            const col = document.createElement('div');
+            col.className = 'col-4 col-md-4'; 
+            
+            const box = document.createElement('div');
+            box.className = 'box';
+            
+            // Hiển thị số bằng font thư pháp
+            box.textContent = i + 1; 
+            
+            box.dataset.index = i; 
+            box.onclick = () => handleBoxClick(i, box);
+            
+            col.appendChild(box);
+            elContainer.appendChild(col);
+        }
+    }
+
+    // Hàm lấy nội dung hiển thị cho đẹp
+    function getDisplayContent(val) {
+        if (typeof val === 'number') {
+            return `💰 ${val/1000}k`; // Ví dụ: 100k
+        }
+        if (val === 'x2') {
+            return "🐎 x2"; // Ngựa (Bính Ngọ)
+        }
+        if (val === 'x0') {
+            return "💥 0đ"; // Pháo nổ
+        }
+        return val;
+    }
+
+    function revealAllBoxes(chosenIndex) {
+        const boxes = document.querySelectorAll('.box');
+        boxes.forEach((box, idx) => {
+            if (idx === chosenIndex) return;
+
+            const val = boxData[idx];
+            box.textContent = getDisplayContent(val); 
+            
+            if (typeof val === 'number' || val === 'x2') {
+                box.classList.add('win'); 
+            } else {
+                box.classList.add('lose');
+            }
+            box.classList.add('revealed');
+        });
+    }
+
+    function handleBoxClick(index, boxElement) {
+        if (isGameOver) return; 
+        if (boxElement.classList.contains('opened') || boxElement.classList.contains('revealed')) return;
+
+        const value = boxData[index];
+        boxElement.classList.add('opened'); 
+
+        let isWinRound = false;
+        
+        // Hiển thị nội dung
+        boxElement.textContent = getDisplayContent(value);
+
+        if (currentRound === 1) {
+            currentMoney = value;
+            boxElement.classList.add('win');
+            elMessage.textContent = `Lộc đầu năm: ${formatMoney(value)}!`;
+            isWinRound = true;
+        } else {
+            if (value === 'x2') {
+                currentMoney *= 2;
+                boxElement.classList.add('win');
+                elMessage.innerHTML = "🐎 <strong>Mã Đáo Thành Công!</strong> Tài lộc nhân đôi!";
+                isWinRound = true;
+            } else {
+                currentMoney = 0;
+                boxElement.classList.add('lose');
+                elMessage.textContent = "💥 Pháo nổ rồi! Tiền bay theo gió... (Game Over)";
+                isGameOver = true; 
+            }
+        }
+        
+        updateUI();
+        revealAllBoxes(index);
+
+        if (isWinRound) {
+            if (currentRound === MAX_ROUNDS) {
+                gameWin();
+            } else {
+                setTimeout(() => {
+                    nextRound();
+                }, 2000); 
+            }
+        } else {
+            elMessage.style.color = "#ff5252";
+        }
+    }
+
+    function nextRound() {
+        currentRound++;
+        elMessage.textContent = `Vòng ${currentRound}: Vạn Sự Như Ý - Tiếp tục hái lộc!`;
+        elMessage.style.color = "#FFD700";
+        setupRound();
+        updateUI();
+    }
+
+    function gameWin() {
+        isGameOver = true;
+        elMessage.innerHTML = `🏆 <strong>CHÚC MỪNG NĂM MỚI!</strong><br>Gia chủ nhận được: <span style="font-size: 1.5em; color: #fff;">${formatMoney(currentMoney)}</span>`;
+    }
+
+    initGame();
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
